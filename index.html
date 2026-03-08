@@ -1,0 +1,4000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Warrior's Path: Combat & Spiritual Awakening System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --combat-red: #ff2a2a;
+            --combat-orange: #ff6b35;
+            --spirit-gold: #ffd700;
+            --spirit-cyan: #00d4ff;
+            --void-purple: #6b21a8;
+            --void-dark: #0f0518;
+            --panel-bg: rgba(20, 10, 40, 0.85);
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a0b2e 50%, #0f0f1a 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--spirit-gold);
+            border-radius: 50%;
+            animation: float 10s infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 2px solid transparent;
+            border-image: linear-gradient(90deg, var(--combat-red), var(--spirit-gold), var(--spirit-cyan)) 1;
+            margin-bottom: 30px;
+        }
+        
+        .system-title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--combat-red) 0%, var(--spirit-gold) 50%, var(--spirit-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-family: 'Orbitron', monospace;
+            color: var(--spirit-cyan);
+            font-size: 1.1rem;
+            margin-top: 10px;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+        
+        /* Main Grid */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr 350px;
+            gap: 25px;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Panels */
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+        
+        .panel-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .panel-title.combat { color: var(--combat-red); }
+        .panel-title.spirit { color: var(--spirit-gold); }
+        .panel-title.void { color: var(--spirit-cyan); }
+        
+        /* Warrior Profile */
+        .warrior-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--void-purple), var(--void-dark));
+            border: 3px solid var(--spirit-gold);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .warrior-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--combat-red);
+            border-bottom-color: var(--spirit-cyan);
+            animation: rotate 10s linear infinite;
+        }
+        
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+        
+        .warrior-name {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .warrior-rank {
+            text-align: center;
+            color: var(--spirit-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        /* Stats */
+        .stat-row {
+            margin-bottom: 15px;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-name {
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .combat-fill { background: linear-gradient(90deg, var(--combat-red), var(--combat-orange)); }
+        .spirit-fill { background: linear-gradient(90deg, var(--spirit-gold), #ffed4e); }
+        .void-fill { background: linear-gradient(90deg, var(--spirit-cyan), #00ff88); }
+        
+        /* Power Level Display */
+        .power-display {
+            background: linear-gradient(135deg, rgba(255,42,42,0.2), rgba(107,33,168,0.2));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .power-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        
+        .power-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--combat-red), var(--spirit-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .power-rank {
+            font-size: 0.9rem;
+            color: var(--spirit-cyan);
+            margin-top: 5px;
+        }
+        
+        /* Daily Tasks */
+        .task-category {
+            margin-bottom: 25px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .combat-icon { background: rgba(255,42,42,0.2); color: var(--combat-red); }
+        .spirit-icon { background: rgba(255,215,0,0.2); color: var(--spirit-gold); }
+        
+        .category-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .category-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .task-item {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: transparent;
+            transition: background 0.3s;
+        }
+        
+        .task-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+        
+        .task-item.completed {
+            opacity: 0.6;
+        }
+        
+        .task-item.completed::before {
+            background: var(--success);
+        }
+        
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .task-item.completed .task-checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .task-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .task-reward {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .reward-combat { color: var(--combat-red); }
+        .reward-spirit { color: var(--spirit-gold); }
+        
+        /* Awakening Tree */
+        .awakening-tree {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .awakening-node {
+            aspect-ratio: 1;
+            background: var(--glass);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .awakening-node:hover {
+            transform: scale(1.05);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+        
+        .awakening-node.unlocked {
+            border-color: var(--spirit-gold);
+            background: rgba(255,215,0,0.1);
+        }
+        
+        .awakening-node.active {
+            border-color: var(--spirit-cyan);
+            box-shadow: 0 0 30px rgba(0,212,255,0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.4); }
+            50% { box-shadow: 0 0 40px rgba(0,212,255,0.6); }
+        }
+        
+        .node-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .node-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .node-level {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--void-purple);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        /* Meditation Timer */
+        .meditation-container {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(107,33,168,0.1));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .timer-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--spirit-cyan);
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .timer-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .timer-btn:hover {
+            background: var(--spirit-cyan);
+            color: black;
+        }
+        
+        .breathing-guide {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+        
+        .breath-circle {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--spirit-cyan);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 4s ease-in-out;
+        }
+        
+        .breath-circle.inhale {
+            transform: scale(1.5);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 30px rgba(255,215,0,0.5);
+        }
+        
+        .breath-circle.exhale {
+            transform: scale(1);
+            border-color: var(--spirit-cyan);
+        }
+        
+        /* Streak & Achievements */
+        .streak-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,42,42,0.2));
+            border-radius: 10px;
+        }
+        
+        .streak-item {
+            text-align: center;
+        }
+        
+        .streak-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--combat-orange);
+        }
+        
+        .streak-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+        
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--spirit-gold);
+        }
+        
+        .modal-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, var(--spirit-gold), #ffed4e);
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s;
+        }
+        
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .system-title { font-size: 2rem; }
+            .main-grid { gap: 15px; }
+            .panel { padding: 15px; }
+            .awakening-tree { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--void-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--void-purple);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--spirit-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="system-title">Warrior's Path</h1>
+            <p class="subtitle">Combat Mastery × Spiritual Awakening</p>
+        </header>
+        
+        <div class="main-grid">
+            <!-- Left Column: Profile & Stats -->
+            <div class="left-column">
+                <div class="panel">
+                    <div class="warrior-avatar" id="warriorAvatar">⚔️</div>
+                    <div class="warrior-name" id="warriorName">Initiate</div>
+                    <div class="warrior-rank" id="warriorRank">Rank F - Novice</div>
+                    
+                    <div class="power-display">
+                        <div class="power-label">Total Power Level</div>
+                        <div class="power-value" id="totalPower">1,000</div>
+                        <div class="power-rank" id="powerClassification">Mortal Realm</div>
+                    </div>
+                    
+                    <div class="streak-display">
+                        <div class="streak-item">
+                            <div class="streak-number" id="combatStreak">0</div>
+                            <div class="streak-label">Combat Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="spiritStreak">0</div>
+                            <div class="streak-label">Spirit Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="totalStreak">0</div>
+                            <div class="streak-label">Total Streak</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title combat">⚔️ Combat Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Strength</span>
+                            <span class="stat-value" id="strValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="strBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Agility</span>
+                            <span class="stat-value" id="agiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="agiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Endurance</span>
+                            <span class="stat-value" id="endValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="endBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Combat Technique</span>
+                            <span class="stat-value" id="techValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="techBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Spiritual Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Chi/Energy Flow</span>
+                            <span class="stat-value" id="chiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="chiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Mental Clarity</span>
+                            <span class="stat-value" id="menValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="menBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Aura Pressure</span>
+                            <span class="stat-value" id="auraValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="auraBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Enlightenment</span>
+                            <span class="stat-value" id="enlValue">1</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="enlBar" style="width: 1%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Center Column: Daily Tasks -->
+            <div class="center-column">
+                <div class="panel">
+                    <h3 class="panel-title void">📅 Daily Missions</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">
+                        Complete tasks to increase your power. Tasks reset daily at midnight.
+                    </p>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon combat-icon">⚔️</div>
+                            <div>
+                                <div class="category-title">Combat Training</div>
+                                <div class="category-subtitle">Physical conditioning & martial arts</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="combatTasks">
+                            <!-- Combat tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon spirit-icon">🧘</div>
+                            <div>
+                                <div class="category-title">Spiritual Awakening</div>
+                                <div class="category-subtitle">Meditation, energy work & mindfulness</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="spiritTasks">
+                            <!-- Spirit tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px;">Today's Completion</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--spirit-gold);">
+                            <span id="completedTasks">0</span> / <span id="totalTasks">0</span> Tasks
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: var(--spirit-cyan);" id="dailyBonus">
+                            Complete all for +50% bonus XP!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title void">🌟 Awakening Tree</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">
+                        Unlock abilities by reaching required power levels. Click nodes to activate.
+                    </p>
+                    <div class="awakening-tree" id="awakeningTree">
+                        <!-- Awakening nodes injected here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Meditation & Tools -->
+            <div class="right-column">
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Meditation Chamber</h3>
+                    
+                    <div class="meditation-container">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+                            Guided Breathing Exercise
+                        </div>
+                        
+                        <div class="breath-circle" id="breathCircle">🌬️</div>
+                        <div id="breathText" style="font-size: 1.2rem; color: var(--spirit-cyan); font-weight: 600;">
+                            Ready
+                        </div>
+                        
+                        <div class="timer-display" id="meditationTimer">05:00</div>
+                        
+                        <div class="timer-controls">
+                            <button class="timer-btn" onclick="startMeditation(5)">5 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(10)">10 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(20)">20 Min</button>
+                        </div>
+                        <div style="360deg); }
+        }
+        
+        .warrior-name {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .warrior-rank {
+            text-align: center;
+            color: var(--spirit-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        /* Stats */
+        .stat-row {
+            margin-bottom: 15px;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-name {
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .combat-fill { background: linear-gradient(90deg, var(--combat-red), var(--combat-orange)); }
+        .spirit-fill { background: linear-gradient(90deg, var(--spirit-gold), #ffed4e); }
+        .void-fill { background: linear-gradient(90deg, var(--spirit-cyan), #00ff88); }
+        
+        /* Power Level Display */
+        .power-display {
+            background: linear-gradient(135deg, rgba(255,42,42,0.2), rgba(107,33,168,0.2));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .power-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        
+        .power-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--combat-red), var(--spirit-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .power-rank {
+            font-size: 0.9rem;
+            color: var(--spirit-cyan);
+            margin-top: 5px;
+        }
+        
+        /* Daily Tasks */
+        .task-category {
+            margin-bottom: 25px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .combat-icon { background: rgba(255,42,42,0.2); color: var(--combat-red); }
+        .spirit-icon { background: rgba(255,215,0,0.2); color: var(--spirit-gold); }
+        
+        .category-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .category-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .task-item {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: transparent;
+            transition: background 0.3s;
+        }
+        
+        .task-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+        
+        .task-item.completed {
+            opacity: 0.6;
+        }
+        
+        .task-item.completed::before {
+            background: var(--success);
+        }
+        
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .task-item.completed .task-checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .task-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .task-reward {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .reward-combat { color: var(--combat-red); }
+        .reward-spirit { color: var(--spirit-gold); }
+        
+        /* Awakening Tree */
+        .awakening-tree {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .awakening-node {
+            aspect-ratio: 1;
+            background: var(--glass);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .awakening-node:hover {
+            transform: scale(1.05);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+        
+        .awakening-node.unlocked {
+            border-color: var(--spirit-gold);
+            background: rgba(255,215,0,0.1);
+        }
+        
+        .awakening-node.active {
+            border-color: var(--spirit-cyan);
+            box-shadow: 0 0 30px rgba(0,212,255,0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.4); }
+            50% { box-shadow: 0 0 40px rgba(0,212,255,0.6); }
+        }
+        
+        .node-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .node-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .node-level {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--void-purple);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        /* Meditation Timer */
+        .meditation-container {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(107,33,168,0.1));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .timer-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--spirit-cyan);
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .timer-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .timer-btn:hover {
+            background: var(--spirit-cyan);
+            color: black;
+        }
+        
+        .breathing-guide {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+        
+        .breath-circle {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--spirit-cyan);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 4s ease-in-out;
+        }
+        
+        .breath-circle.inhale {
+            transform: scale(1.5);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 30px rgba(255,215,0,0.5);
+        }
+        
+        .breath-circle.exhale {
+            transform: scale(1);
+            border-color: var(--spirit-cyan);
+        }
+        
+        /* Streak & Achievements */
+        .streak-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,42,42,0.2));
+            border-radius: 10px;
+        }
+        
+        .streak-item {
+            text-align: center;
+        }
+        
+        .streak-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--combat-orange);
+        }
+        
+        .streak-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+        
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--spirit-gold);
+        }
+        
+        .modal-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, var(--spirit-gold), #ffed4e);
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s;
+        }
+        
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .system-title { font-size: 2rem; }
+            .main-grid { gap: 15px; }
+            .panel { padding: 15px; }
+            .awakening-tree { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--void-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--void-purple);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--spirit-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="system-title">Warrior's Path</h1>
+            <p class="subtitle">Combat Mastery × Spiritual Awakening</p>
+        </header>
+        
+        <div class="main-grid">
+            <!-- Left Column: Profile & Stats -->
+            <div class="left-column">
+                <div class="panel">
+                    <div class="warrior-avatar" id="warriorAvatar">⚔️</div>
+                    <div class="warrior-name" id="warriorName">Initiate</div>
+                    <div class="warrior-rank" id="warriorRank">Rank F - Novice</div>
+                    
+                    <div class="power-display">
+                        <div class="power-label">Total Power Level</div>
+                        <div class="power-value" id="totalPower">1,000</div>
+                        <div class="power-rank" id="powerClassification">Mortal Realm</div>
+                    </div>
+                    
+                    <div class="streak-display">
+                        <div class="streak-item">
+                            <div class="streak-number" id="combatStreak">0</div>
+                            <div class="streak-label">Combat Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="spiritStreak">0</div>
+                            <div class="streak-label">Spirit Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="totalStreak">0</div>
+                            <div class="streak-label">Total Streak</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title combat">⚔️ Combat Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Strength</span>
+                            <span class="stat-value" id="strValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="strBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Agility</span>
+                            <span class="stat-value" id="agiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="agiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Endurance</span>
+                            <span class="stat-value" id="endValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="endBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Combat Technique</span>
+                            <span class="stat-value" id="techValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="techBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Spiritual Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Chi/Energy Flow</span>
+                            <span class="stat-value" id="chiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="chiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Mental Clarity</span>
+                            <span class="stat-value" id="menValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="menBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Aura Pressure</span>
+                            <span class="stat-value" id="auraValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="auraBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Enlightenment</span>
+                            <span class="stat-value" id="enlValue">1</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="enlBar" style="width: 1%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Center Column: Daily Tasks -->
+            <div class="center-column">
+                <div class="panel">
+                    <h3 class="panel-title void">📅 Daily Missions</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">
+                        Complete tasks to increase your power. Tasks reset daily at midnight.
+                    </p>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon combat-icon">⚔️</div>
+                            <div>
+                                <div class="category-title">Combat Training</div>
+                                <div class="category-subtitle">Physical conditioning & martial arts</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="combatTasks">
+                            <!-- Combat tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon spirit-icon">🧘</div>
+                            <div>
+                                <div class="category-title">Spiritual Awakening</div>
+                                <div class="category-subtitle">Meditation, energy work & mindfulness</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="spiritTasks">
+                            <!-- Spirit tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px;">Today's Completion</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--spirit-gold);">
+                            <span id="completedTasks">0</span> / <span id="totalTasks">0</span> Tasks
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: var(--spirit-cyan);" id="dailyBonus">
+                            Complete all for +50% bonus XP!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title void">🌟 Awakening Tree</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">
+                        Unlock abilities by reaching required power levels. Click nodes to activate.
+                    </p>
+                    <div class="awakening-tree" id="awakeningTree">
+                        <!-- Awakening nodes injected here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Meditation & Tools -->
+            <div class="right-column">
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Meditation Chamber</h3>
+                    
+                    <div class="meditation-container">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+                            Guided Breathing Exercise
+                        </div>
+                        
+                        <div class="breath-circle" id="breathCircle">🌬️</div>
+                        <div id="breathText" style="font-size: 1.2rem; color: var(--spirit-cyan); font-weight: 600;">
+                            Ready
+                        </div>
+                        
+                        <div class="timer-display" id="meditationTimer">05:00</div>
+                        
+                        <div class="timer-controls">
+                            <button class="timer-btn" onclick="startMeditation(5)">5 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(10)">10 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(20)">20 Min</button>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <button class="timer-btn" onclick="stopMeditation()" style="background: rgba(255,42,42,0.3);">Stop</button>
+                        </div>
+                        
+                        <div class="breathing-guide">
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">
+                                <strong>Box Breathing:</strong><br>
+                                Inhale 4s → Hold 4s → Exhale 4s → Hold 4s<br>
+                                Increases Mental Clarity & Chi Flow
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title combat">📊 Progress Log</h3>
+                    <div id="progressLog" style="max-height: 200px; overflow-y: auto; font-size: 0.85rem;">
+                        <div style="color: var(--text-muted); padding: 10px; text-align: center;">
+                            No activity recorded today.<br>
+                            Complete tasks to see your progress!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title void">⚡ Quick Actions</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="timer-btn" onclick="showStats()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            📈 View Detailed Stats
+                        </button>
+                        <button class="timer-btn" onclick="resetDaily()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            🌅 Simulate New Day
+                        </button>
+                        <button class="timer-btn" onclick="exportData()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            💾 Export Progress
+                        </button>
+                        <button class="timer-btn" onclick="document.getElementById('importFile').click()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            📥 Import Progress
+                        </button>
+                        <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(this)">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Level Up Modal -->
+    <div class="modal" id="levelUpModal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 10px;">⚡</div>
+            <h2 class="modal-title">Power Surge!</h2>
+            <p class="modal-text" id="levelUpText">Your power level has increased!</p>
+            <button class="modal-btn" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+    
+    <!-- Achievement Modal -->
+    <div class="modal" id="achievementModal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 10px;">🏆</div>
+            <h2 class="modal-title">Awakening Unlocked!</h2>
+            <p class="modal-text" id="achievementText">You have unlocked a new ability!</p>
+            <button class="modal-btn" onclick="closeModal()">Embrace Power</button>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            warrior: {
+                name: 'Initiate',
+                rank: 'F',
+                title: 'Novice',
+                level: 1,
+                xp: 0,
+                xpToNext: 1000,
+                powerLevel: 1000
+            },
+            stats: {
+                combat: { str: 10, agi: 10, end: 10, tech: 5 },
+                spirit: { chi: 10, men: 10, aura: 5, enl: 1 }
+            },
+            streaks: { combat: 0, spirit: 0, total: 0, lastActive: null },
+            tasks: { completed: [], lastReset: null },
+            awakenings: [],
+            history: []
+        };
+        
+        // Task Database
+        const taskDatabase = {
+            combat: [
+                { id: 'c1', name: 'Morning Conditioning', desc: '100 pushups, 100 squats, 100 situps, 10km run', rewards: { str: 2, end: 2, xp: 100 } },
+                { id: 'c2', name: 'Shadow Boxing', desc: '30 minutes of form practice and shadow fighting', rewards: { agi: 2, tech: 1, xp: 80 } },
+                { id: 'c3', name: 'Heavy Bag Training', desc: '5 rounds of power strikes on heavy bag', rewards: { str: 3, end: 1, xp: 120 } },
+                { id: 'c4', name: 'Sparring Session', desc: '3 rounds of live sparring with partner', rewards: { agi: 2, tech: 2, xp: 150 } },
+                { id: 'c5', name: 'Weapon Kata', desc: 'Practice traditional weapon forms (bo staff, sword)', rewards: { tech: 3, str: 1, xp: 100 } },
+                { id: 'c6', name: 'High Intensity Interval', desc: 'Tabata protocol: 20s work, 10s rest x 8 rounds', rewards: { end: 3, agi: 1, xp: 130 } }
+            ],
+            spirit: [
+                { id: 's1', name: 'Morning Meditation', desc: '20 minutes mindfulness meditation at sunrise', rewards: { men: 2, chi: 1, xp: 100 } },
+                { id: 's2', name: 'Breathwork Practice', desc: 'Pranayama or Wim Hof breathing method', rewards: { chi: 3, end: 1, xp: 120 } },
+                { id: 's3', name: 'Energy Circulation', desc: 'Qi Gong or Tai Chi forms for 30 minutes', rewards: { chi: 2, aura: 1, xp: 110 } },
+                { id: 's4', name: 'Cold Exposure', desc: 'Cold shower or ice bath for mental fortitude', rewards: { men: 3, aura: 1, xp: 140 } },
+                { id: 's5', name: 'Visualization Training', desc: 'Detailed visualization of energy centers (chakras)', rewards: { enl: 1, men: 2, xp: 130 } },
+                { id: 's6', name: 'Walking Meditation', desc: '30 minutes mindful walking in nature', rewards: { men: 2, chi: 2, xp: 100 } }
+            ]
+        };
+        
+        // Awakening Tree
+        const awakeningNodes = [
+            { id: 'a1', name: 'Iron Body', icon: '🛡️', req: { str: 20 }, effect: 'Damage reduction +10%' },
+            { id: 'a2', name: 'Swift Foot', icon: '💨', req: { agi: 20 }, effect: 'Movement speed +15%' },
+            { id: 'a3', name: 'Iron Will', icon: '🧠', req: { men: 20 }, effect: 'Mental resistance +20%' },
+            { id: 'a4', name: 'Chi Burst', icon: '⚡', req: { chi: 25 }, effect: 'Energy attack power +25%' },
+            { id: 'a5', name: 'Aura Sight', icon: '👁️', req: { aura: 15 }, effect: 'Detect hidden enemies' },
+            { id: 'a6', name: 'Enlightenment', icon: '☀️', req: { enl: 5 }, effect: 'All stats +10%' },
+            { id: 'a7', name: 'Dragon Fist', icon: '🐉', req: { str: 30, tech: 15 }, effect: 'Ultimate technique unlocked' },
+            { id: 'a8', name: 'Void Step', icon: '🌌', req: { agi: 30, chi: 20 }, effect: 'Short-range teleportation' },
+            { id: 'a9', name: 'Diamond Mind', icon: '💎', req: { men: 30, enl: 3 }, effect: 'Complete fear immunity'360deg); }
+        }
+        
+        .warrior-name {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .warrior-rank {
+            text-align: center;
+            color: var(--spirit-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        /* Stats */
+        .stat-row {
+            margin-bottom: 15px;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-name {
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .combat-fill { background: linear-gradient(90deg, var(--combat-red), var(--combat-orange)); }
+        .spirit-fill { background: linear-gradient(90deg, var(--spirit-gold), #ffed4e); }
+        .void-fill { background: linear-gradient(90deg, var(--spirit-cyan), #00ff88); }
+        
+        /* Power Level Display */
+        .power-display {
+            background: linear-gradient(135deg, rgba(255,42,42,0.2), rgba(107,33,168,0.2));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .power-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        
+        .power-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--combat-red), var(--spirit-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .power-rank {
+            font-size: 0.9rem;
+            color: var(--spirit-cyan);
+            margin-top: 5px;
+        }
+        
+        /* Daily Tasks */
+        .task-category {
+            margin-bottom: 25px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .combat-icon { background: rgba(255,42,42,0.2); color: var(--combat-red); }
+        .spirit-icon { background: rgba(255,215,0,0.2); color: var(--spirit-gold); }
+        
+        .category-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .category-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .task-item {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: transparent;
+            transition: background 0.3s;
+        }
+        
+        .task-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+        
+        .task-item.completed {
+            opacity: 0.6;
+        }
+        
+        .task-item.completed::before {
+            background: var(--success);
+        }
+        
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .task-item.completed .task-checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .task-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .task-reward {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .reward-combat { color: var(--combat-red); }
+        .reward-spirit { color: var(--spirit-gold); }
+        
+        /* Awakening Tree */
+        .awakening-tree {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .awakening-node {
+            aspect-ratio: 1;
+            background: var(--glass);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .awakening-node:hover {
+            transform: scale(1.05);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+        
+        .awakening-node.unlocked {
+            border-color: var(--spirit-gold);
+            background: rgba(255,215,0,0.1);
+        }
+        
+        .awakening-node.active {
+            border-color: var(--spirit-cyan);
+            box-shadow: 0 0 30px rgba(0,212,255,0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.4); }
+            50% { box-shadow: 0 0 40px rgba(0,212,255,0.6); }
+        }
+        
+        .node-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .node-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .node-level {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--void-purple);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        /* Meditation Timer */
+        .meditation-container {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(107,33,168,0.1));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .timer-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--spirit-cyan);
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .timer-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .timer-btn:hover {
+            background: var(--spirit-cyan);
+            color: black;
+        }
+        
+        .breathing-guide {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+        
+        .breath-circle {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--spirit-cyan);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 4s ease-in-out;
+        }
+        
+        .breath-circle.inhale {
+            transform: scale(1.5);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 30px rgba(255,215,0,0.5);
+        }
+        
+        .breath-circle.exhale {
+            transform: scale(1);
+            border-color: var(--spirit-cyan);
+        }
+        
+        /* Streak & Achievements */
+        .streak-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,42,42,0.2));
+            border-radius: 10px;
+        }
+        
+        .streak-item {
+            text-align: center;
+        }
+        
+        .streak-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--combat-orange);
+        }
+        
+        .streak-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+        
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--spirit-gold);
+        }
+        
+        .modal-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, var(--spirit-gold), #ffed4e);
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s;
+        }
+        
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .system-title { font-size: 2rem; }
+            .main-grid { gap: 15px; }
+            .panel { padding: 15px; }
+            .awakening-tree { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--void-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--void-purple);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--spirit-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="system-title">Warrior's Path</h1>
+            <p class="subtitle">Combat Mastery × Spiritual Awakening</p>
+        </header>
+        
+        <div class="main-grid">
+            <!-- Left Column: Profile & Stats -->
+            <div class="left-column">
+                <div class="panel">
+                    <div class="warrior-avatar" id="warriorAvatar">⚔️</div>
+                    <div class="warrior-name" id="warriorName">Initiate</div>
+                    <div class="warrior-rank" id="warriorRank">Rank F - Novice</div>
+                    
+                    <div class="power-display">
+                        <div class="power-label">Total Power Level</div>
+                        <div class="power-value" id="totalPower">1,000</div>
+                        <div class="power-rank" id="powerClassification">Mortal Realm</div>
+                    </div>
+                    
+                    <div class="streak-display">
+                        <div class="streak-item">
+                            <div class="streak-number" id="combatStreak">0</div>
+                            <div class="streak-label">Combat Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="spiritStreak">0</div>
+                            <div class="streak-label">Spirit Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="totalStreak">0</div>
+                            <div class="streak-label">Total Streak</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title combat">⚔️ Combat Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Strength</span>
+                            <span class="stat-value" id="strValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="strBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Agility</span>
+                            <span class="stat-value" id="agiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="agiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Endurance</span>
+                            <span class="stat-value" id="endValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="endBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Combat Technique</span>
+                            <span class="stat-value" id="techValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="techBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Spiritual Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Chi/Energy Flow</span>
+                            <span class="stat-value" id="chiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="chiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Mental Clarity</span>
+                            <span class="stat-value" id="menValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="menBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Aura Pressure</span>
+                            <span class="stat-value" id="auraValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="auraBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Enlightenment</span>
+                            <span class="stat-value" id="enlValue">1</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="enlBar" style="width: 1%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Center Column: Daily Tasks -->
+            <div class="center-column">
+                <div class="panel">
+                    <h3 class="panel-title void">📅 Daily Missions</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">
+                        Complete tasks to increase your power. Tasks reset daily at midnight.
+                    </p>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon combat-icon">⚔️</div>
+                            <div>
+                                <div class="category-title">Combat Training</div>
+                                <div class="category-subtitle">Physical conditioning & martial arts</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="combatTasks">
+                            <!-- Combat tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon spirit-icon">🧘</div>
+                            <div>
+                                <div class="category-title">Spiritual Awakening</div>
+                                <div class="category-subtitle">Meditation, energy work & mindfulness</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="spiritTasks">
+                            <!-- Spirit tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px;">Today's Completion</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--spirit-gold);">
+                            <span id="completedTasks">0</span> / <span id="totalTasks">0</span> Tasks
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: var(--spirit-cyan);" id="dailyBonus">
+                            Complete all for +50% bonus XP!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title void">🌟 Awakening Tree</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">
+                        Unlock abilities by reaching required power levels. Click nodes to activate.
+                    </p>
+                    <div class="awakening-tree" id="awakeningTree">
+                        <!-- Awakening nodes injected here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Meditation & Tools -->
+            <div class="right-column">
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Meditation Chamber</h3>
+                    
+                    <div class="meditation-container">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+                            Guided Breathing Exercise
+                        </div>
+                        
+                        <div class="breath-circle" id="breathCircle">🌬️</div>
+                        <div id="breathText" style="font-size: 1.2rem; color: var(--spirit-cyan); font-weight: 600;">
+                            Ready
+                        </div>
+                        
+                        <div class="timer-display" id="meditationTimer">05:00</div>
+                        
+                        <div class="timer-controls">
+                            <button class="timer-btn" onclick="startMeditation(5)">5 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(10)">10 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(20)">20 Min</button>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <button class="timer-btn" onclick="stopMeditation()" style="background: rgba(255,42,42,0.3);">Stop</button>
+                        </div>
+                        
+                        <div class="breathing-guide">
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">
+                                <strong>Box Breathing:</strong><br>
+                                Inhale 4s → Hold 4s → Exhale 4s → Hold 4s<br>
+                                Increases Mental Clarity & Chi Flow
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title combat">📊 Progress Log</h3>
+                    <div id="progressLog" style="max-height: 200px; overflow-y: auto; font-size: 0.85rem;">
+                        <div style="color: var(--text-muted); padding: 10px; text-align: center;">
+                            No activity recorded today.<br>
+                            Complete tasks to see your progress!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title void">⚡ Quick Actions</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="timer-btn" onclick="showStats()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            📈 View Detailed Stats
+                        </button>
+                        <button class="timer-btn" onclick="resetDaily()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            🌅 Simulate New Day
+                        </button>
+                        <button class="timer-btn" onclick="exportData()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            💾 Export Progress
+                        </button>
+                        <button class="timer-btn" onclick="document.getElementById('importFile').click()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            📥 Import Progress
+                        </button>
+                        <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(this)">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Level Up Modal -->
+    <div class="modal" id="levelUpModal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 10px;">⚡</div>
+            <h2 class="modal-title">Power Surge!</h2>
+            <p class="modal-text" id="levelUpText">Your power level has increased!</p>
+            <button class="modal-btn" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+    
+    <!-- Achievement Modal -->
+    <div class="modal" id="achievementModal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 10px;">🏆</div>
+            <h2 class="modal-title">Awakening Unlocked!</h2>
+            <p class="modal-text" id="achievementText">You have unlocked a new ability!</p>
+            <button class="modal-btn" onclick="closeModal()">Embrace Power</button>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            warrior: {
+                name: 'Initiate',
+                rank: 'F',
+                title: 'Novice',
+                level: 1,
+                xp: 0,
+                xpToNext: 1000,
+                powerLevel: 1000
+            },
+            stats: {
+                combat: { str: 10, agi: 10, end: 10, tech: 5 },
+                spirit: { chi: 10, men: 10, aura: 5, enl: 1 }
+            },
+            streaks: { combat: 0, spirit: 0, total: 0, lastActive: null },
+            tasks: { completed: [], lastReset: null },
+            awakenings: [],
+            history: []
+        };
+        
+        // Task Database
+        const taskDatabase = {
+            combat: [
+                { id: 'c1', name: 'Morning Conditioning', desc: '100 pushups, 100 squats, 100 situps, 10km run', rewards: { str: 2, end: 2, xp: 100 } },
+                { id: 'c2', name: 'Shadow Boxing', desc: '30 minutes of form practice and shadow fighting', rewards: { agi: 2, tech: 1, xp: 80 } },
+                { id: 'c3', name: 'Heavy Bag Training', desc: '5 rounds of power strikes on heavy bag', rewards: { str: 3, end: 1, xp: 120 } },
+                { id: 'c4', name: 'Sparring Session', desc: '3 rounds of live sparring with partner', rewards: { agi: 2, tech: 2, xp: 150 } },
+                { id: 'c5', name: 'Weapon Kata', desc: 'Practice traditional weapon forms (bo staff, sword)', rewards: { tech: 3, str: 1, xp: 100 } },
+                { id: 'c6', name: 'High Intensity Interval', desc: 'Tabata protocol: 20s work, 10s rest x 8 rounds', rewards: { end: 3, agi: 1, xp: 130 } }
+            ],
+            spirit: [
+                { id: 's1', name: 'Morning Meditation', desc: '20 minutes mindfulness meditation at sunrise', rewards: { men: 2, chi: 1, xp: 100 } },
+                { id: 's2', name: 'Breathwork Practice', desc: 'Pranayama or Wim Hof breathing method', rewards: { chi: 3, end: 1, xp: 120 } },
+                { id: 's3', name: 'Energy Circulation', desc: 'Qi Gong or Tai Chi forms for 30 minutes', rewards: { chi: 2, aura: 1, xp: 110 } },
+                { id: 's4', name: 'Cold Exposure', desc: 'Cold shower or ice bath for mental fortitude', rewards: { men: 3, aura: 1, xp: 140 } },
+                { id: 's5', name: 'Visualization Training', desc: 'Detailed visualization of energy centers (chakras)', rewards: { enl: 1, men: 2, xp: 130 } },
+                { id: 's6', name: 'Walking Meditation', desc: '30 minutes mindful walking in nature', rewards: { men: 2, chi: 2, xp: 100 } }
+            ]
+        };
+        
+        // Awakening Tree
+        const awakeningNodes = [
+            { id: 'a1', name: 'Iron Body', icon: '🛡️', req: { str: 20 }, effect: 'Damage reduction +10%' },
+            { id: 'a2', name: 'Swift Foot', icon: '💨', req: { agi: 20 }, effect: 'Movement speed +15%' },
+            { id: 'a3', name: 'Iron Will', icon: '🧠', req: { men: 20 }, effect: 'Mental resistance +20%' },
+            { id: 'a4', name: 'Chi Burst', icon: '⚡', req: { chi: 25 }, effect: 'Energy attack power +25%' },
+            { id: 'a5', name: 'Aura Sight', icon: '👁️', req: { aura: 15 }, effect: 'Detect hidden enemies' },
+            { id: 'a6', name: 'Enlightenment', icon: '☀️', req: { enl: 5 }, effect: 'All stats +10%' },
+            { id: 'a7', name: 'Dragon Fist', icon: '🐉', req: { str: 30, tech: 15 }, effect: 'Ultimate technique unlocked' },
+            { id: 'a8', name: 'Void Step', icon: '🌌', req: { agi: 30, chi: 20 }, effect: 'Short-range teleportation' },
+            { id: 'a9', name: 'Diamond Mind', icon: '💎', req: { men: 30, enl: 3 }, effect: 'Complete fear immunity' }
+        ];
+        
+        // Daily selected tasks
+        let dailyTasks = { combat: [], spirit: [] };
+        let meditationInterval = null;
+        let breathingInterval = null;
+        
+        // Initialize
+        function init() {
+            createParticles();
+            loadData();
+            selectDailyTasks();
+            renderTasks();
+            renderAwakeningTree();
+            updateUI();
+            checkDailyReset();
+        }
+        
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(p);
+            }
+        }
+        
+        function selectDailyTasks() {
+            // Randomly select 3 combat and 3 spirit tasks each day
+            dailyTasks.combat = shuffleArray([...taskDatabase.combat]).slice(0, 3);
+            dailyTasks.spirit = shuffleArray([...taskDatabase.spirit]).slice(0, 3);
+        }
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function renderTasks() {
+            renderTaskList('combatTasks', dailyTasks.combat, 'combat');
+            renderTaskList('spiritTasks', dailyTasks.spirit, 'spirit');
+            updateTaskCounter();
+        }
+        
+        function renderTaskList(elementId, tasks, type) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = tasks.map(task => {
+                const completed = gameState.tasks.completed.includes(task.id);
+                return `
+                    <div class="task-item ${completed ? 'completed' : ''}" onclick="toggleTask('${task.id}', '${type}')">
+                        <div class="task-checkbox">${completed ? '✓' : ''}</div>
+                        <div class="task-content">
+                            <div class="task-name">${task.name}</div>
+                            <div class="task-desc">${task.desc}</div>
+                        </div>
+                        <div class="task-reward">
+                            ${type === 'combat' ? 
+                                `<span class="reward-combat">+${task.rewards.str || 0} STR</span>` :
+                                `<span class="reward-spirit">+${task.rewards.chi || task.rewards.men || 0} CHI</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function toggleTask(taskId, type) {
+            const index = gameState.tasks.completed.indexOf(taskId);
+            const task = [...dailyTasks.combat, ...dailyTasks.spirit].find(t => t.id === taskId);
+            
+            if (index > -1) {
+                // Uncheck - remove rewards
+                gameState.tasks.completed.splice(index, 1);
+                removeRewards(task);
+                logActivity(`Uncompleted: ${task.name}`, 'negative');
+            } else {
+                // Check - add rewards
+                gameState.tasks.completed.push(taskId);
+                applyRewards(task);
+                logActivity(`Completed: ${task.name}`, 'positive');
+                
+                // Check streaks
+                updateStreaks(type);
+                
+                // Check level up
+                checkLevelUp();
+                
+                // Check awakenings
+                checkAwakenings();
+            }
+            
+            saveData();
+            renderTasks();
+            updateUI();
+        }
+        
+        function applyRewards(task) {
+            // Apply stat rewards
+            if (task.rewards.str) gameState.stats.combat.str += task.rewards.str;
+            if (task.rewards.agi) gameState.stats.combat.agi += task.rewards.agi;
+            if (task.rewards.end) gameState.stats.combat.end += task.rewards.end;
+            if (task.rewards.tech) gameState.stats.combat.tech += task.rewards.tech;
+            if (task.rewards.chi) gameState.stats.spirit.chi += task.rewards.chi;
+            if (task.rewards.men) gameState.stats.spirit.men += task.rewards.men;
+            if (task.rewards.aura) gameState.stats.spirit.aura += task.rewards.aura;
+            if (task.rewards.enl) gameState.stats.spirit.enl += task.rewards.enl;
+            
+            // Apply XP
+            let xp = task.rewards.xp;
+            
+            // Check for daily completion bonus
+            const totalTasks = dailyTasks.combat.length + dailyTasks.spirit.length;
+            if (gameState.tasks.completed.length === totalTasks) {
+                xp *= 1.5; // 50% bonus
+                showModal('levelUp', '🌟 Daily Completion Bonus! All tasks completed! +50% XP!');
+            }
+            
+            gameState.warrior.xp += xp;
+        }
+        
+        function removeRewards(task) {
+            if (task.rewards.str) gameState.stats.combat.str -= task.rewards.str;
+            if (task.rewards.agi) gameState.stats.combat.agi -= task.rewards.agi;
+            if (task.rewards.end) gameState.stats.combat.end -= task.rewards.end;
+            if (task.rewards.tech) gameState.stats.combat.tech -= task.rewards.tech;
+            if (task.rewards.chi) gameState.stats.spirit.chi -= task.rewards.chi;
+            if (task.rewards.men) gameState.stats.spirit.men -= task.rewards.men;
+            if (task.rewards.aura) gameState.stats.spirit.aura -= task.rewards.aura;
+            if (task.rewards.enl) gameState.stats.spirit.enl -= task.rewards.enl;
+            gameState.warrior.xp -= task.rewards.xp;
+        }
+        
+        function updateStreaks(type) {
+            const today = new Date().toDateString();
+            
+            if (gameState.streaks.lastActive !== today) {
+                gameState.streaks.total++;
+                gameState.streaks.lastActive = today;
+            }
+            
+            if (type === 'combat') gameState.streaks.combat++;
+            if (type === 'spirit') gameState.streaks.spirit++;
+        }
+        
+        function checkLevelUp() {
+            while (gameState.warrior.xp >= gameState.warrior.xpToNext) {
+                gameState.warrior.xp -= gameState.warrior.xpToNext;
+                gameState.warrior.level++;
+                gameState.warrior.xpToNext = Math.floor(gameState.warrior.xpToNext * 1.2);
+                
+                // Increase all stats on level up
+                gameState.stats.combat.str += 2;
+                gameState.stats.combat.agi += 2;
+                gameState.stats.combat.end += 2;
+                gameState.stats.spirit.chi += 2;
+                gameState.stats.spirit.men += 2;
+                
+                // Update rank
+                updateRank();
+                
+                showModal('levelUp', `Level Up! You are now Level ${gameState.warrior.level} - ${gameState.warrior.rank} Rank!`);
+            }
+        }
+        
+        function updateRank() {
+            const ranks = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'];
+            const titles = ['Novice', 'R360deg); }
+        }
+        
+        .warrior-name {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .warrior-rank {
+            text-align: center;
+            color: var(--spirit-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+        
+        /* Stats */
+        .stat-row {
+            margin-bottom: 15px;
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .stat-name {
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .combat-fill { background: linear-gradient(90deg, var(--combat-red), var(--combat-orange)); }
+        .spirit-fill { background: linear-gradient(90deg, var(--spirit-gold), #ffed4e); }
+        .void-fill { background: linear-gradient(90deg, var(--spirit-cyan), #00ff88); }
+        
+        /* Power Level Display */
+        .power-display {
+            background: linear-gradient(135deg, rgba(255,42,42,0.2), rgba(107,33,168,0.2));
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .power-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        
+        .power-value {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--combat-red), var(--spirit-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .power-rank {
+            font-size: 0.9rem;
+            color: var(--spirit-cyan);
+            margin-top: 5px;
+        }
+        
+        /* Daily Tasks */
+        .task-category {
+            margin-bottom: 25px;
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .category-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .combat-icon { background: rgba(255,42,42,0.2); color: var(--combat-red); }
+        .spirit-icon { background: rgba(255,215,0,0.2); color: var(--spirit-gold); }
+        
+        .category-title {
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .category-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .task-item {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: transparent;
+            transition: background 0.3s;
+        }
+        
+        .task-item:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+        
+        .task-item.completed {
+            opacity: 0.6;
+        }
+        
+        .task-item.completed::before {
+            background: var(--success);
+        }
+        
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+        
+        .task-item.completed .task-checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+        
+        .task-content {
+            flex: 1;
+        }
+        
+        .task-name {
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        
+        .task-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .task-reward {
+            display: flex;
+            gap: 10px;
+            font-size: 0.8rem;
+        }
+        
+        .reward-combat { color: var(--combat-red); }
+        .reward-spirit { color: var(--spirit-gold); }
+        
+        /* Awakening Tree */
+        .awakening-tree {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .awakening-node {
+            aspect-ratio: 1;
+            background: var(--glass);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .awakening-node:hover {
+            transform: scale(1.05);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.2);
+        }
+        
+        .awakening-node.unlocked {
+            border-color: var(--spirit-gold);
+            background: rgba(255,215,0,0.1);
+        }
+        
+        .awakening-node.active {
+            border-color: var(--spirit-cyan);
+            box-shadow: 0 0 30px rgba(0,212,255,0.4);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.4); }
+            50% { box-shadow: 0 0 40px rgba(0,212,255,0.6); }
+        }
+        
+        .node-icon {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .node-name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        
+        .node-level {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--void-purple);
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 700;
+        }
+        
+        /* Meditation Timer */
+        .meditation-container {
+            background: linear-gradient(135deg, rgba(0,212,255,0.1), rgba(107,33,168,0.1));
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .timer-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--spirit-cyan);
+            margin: 20px 0;
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+        
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .timer-btn {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+        
+        .timer-btn:hover {
+            background: var(--spirit-cyan);
+            color: black;
+        }
+        
+        .breathing-guide {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+        }
+        
+        .breath-circle {
+            width: 80px;
+            height: 80px;
+            border: 3px solid var(--spirit-cyan);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 4s ease-in-out;
+        }
+        
+        .breath-circle.inhale {
+            transform: scale(1.5);
+            border-color: var(--spirit-gold);
+            box-shadow: 0 0 30px rgba(255,215,0,0.5);
+        }
+        
+        .breath-circle.exhale {
+            transform: scale(1);
+            border-color: var(--spirit-cyan);
+        }
+        
+        /* Streak & Achievements */
+        .streak-display {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(255,42,42,0.2));
+            border-radius: 10px;
+        }
+        
+        .streak-item {
+            text-align: center;
+        }
+        
+        .streak-number {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--combat-orange);
+        }
+        
+        .streak-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            animation: modalIn 0.3s ease;
+        }
+        
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .modal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--spirit-gold);
+        }
+        
+        .modal-text {
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(135deg, var(--spirit-gold), #ffed4e);
+            color: black;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s;
+        }
+        
+        .modal-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .system-title { font-size: 2rem; }
+            .main-grid { gap: 15px; }
+            .panel { padding: 15px; }
+            .awakening-tree { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--void-dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--void-purple);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--spirit-gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="system-title">Warrior's Path</h1>
+            <p class="subtitle">Combat Mastery × Spiritual Awakening</p>
+        </header>
+        
+        <div class="main-grid">
+            <!-- Left Column: Profile & Stats -->
+            <div class="left-column">
+                <div class="panel">
+                    <div class="warrior-avatar" id="warriorAvatar">⚔️</div>
+                    <div class="warrior-name" id="warriorName">Initiate</div>
+                    <div class="warrior-rank" id="warriorRank">Rank F - Novice</div>
+                    
+                    <div class="power-display">
+                        <div class="power-label">Total Power Level</div>
+                        <div class="power-value" id="totalPower">1,000</div>
+                        <div class="power-rank" id="powerClassification">Mortal Realm</div>
+                    </div>
+                    
+                    <div class="streak-display">
+                        <div class="streak-item">
+                            <div class="streak-number" id="combatStreak">0</div>
+                            <div class="streak-label">Combat Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="spiritStreak">0</div>
+                            <div class="streak-label">Spirit Days</div>
+                        </div>
+                        <div class="streak-item">
+                            <div class="streak-number" id="totalStreak">0</div>
+                            <div class="streak-label">Total Streak</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title combat">⚔️ Combat Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Strength</span>
+                            <span class="stat-value" id="strValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="strBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Agility</span>
+                            <span class="stat-value" id="agiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="agiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Endurance</span>
+                            <span class="stat-value" id="endValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="endBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Combat Technique</span>
+                            <span class="stat-value" id="techValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill combat-fill" id="techBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Spiritual Attributes</h3>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Chi/Energy Flow</span>
+                            <span class="stat-value" id="chiValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="chiBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Mental Clarity</span>
+                            <span class="stat-value" id="menValue">10</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="menBar" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Aura Pressure</span>
+                            <span class="stat-value" id="auraValue">5</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="auraBar" style="width: 5%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-header">
+                            <span class="stat-name">Enlightenment</span>
+                            <span class="stat-value" id="enlValue">1</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill spirit-fill" id="enlBar" style="width: 1%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Center Column: Daily Tasks -->
+            <div class="center-column">
+                <div class="panel">
+                    <h3 class="panel-title void">📅 Daily Missions</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">
+                        Complete tasks to increase your power. Tasks reset daily at midnight.
+                    </p>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon combat-icon">⚔️</div>
+                            <div>
+                                <div class="category-title">Combat Training</div>
+                                <div class="category-subtitle">Physical conditioning & martial arts</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="combatTasks">
+                            <!-- Combat tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div class="task-category">
+                        <div class="category-header">
+                            <div class="category-icon spirit-icon">🧘</div>
+                            <div>
+                                <div class="category-title">Spiritual Awakening</div>
+                                <div class="category-subtitle">Meditation, energy work & mindfulness</div>
+                            </div>
+                        </div>
+                        <div class="task-list" id="spiritTasks">
+                            <!-- Spirit tasks injected here -->
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 15px; background: rgba(0,0,0,0.3); border-radius: 10px; text-align: center;">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px;">Today's Completion</div>
+                        <div style="font-size: 1.5rem; font-weight: 700; color: var(--spirit-gold);">
+                            <span id="completedTasks">0</span> / <span id="totalTasks">0</span> Tasks
+                        </div>
+                        <div style="margin-top: 10px; font-size: 0.85rem; color: var(--spirit-cyan);" id="dailyBonus">
+                            Complete all for +50% bonus XP!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title void">🌟 Awakening Tree</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">
+                        Unlock abilities by reaching required power levels. Click nodes to activate.
+                    </p>
+                    <div class="awakening-tree" id="awakeningTree">
+                        <!-- Awakening nodes injected here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column: Meditation & Tools -->
+            <div class="right-column">
+                <div class="panel">
+                    <h3 class="panel-title spirit">🧘 Meditation Chamber</h3>
+                    
+                    <div class="meditation-container">
+                        <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 10px;">
+                            Guided Breathing Exercise
+                        </div>
+                        
+                        <div class="breath-circle" id="breathCircle">🌬️</div>
+                        <div id="breathText" style="font-size: 1.2rem; color: var(--spirit-cyan); font-weight: 600;">
+                            Ready
+                        </div>
+                        
+                        <div class="timer-display" id="meditationTimer">05:00</div>
+                        
+                        <div class="timer-controls">
+                            <button class="timer-btn" onclick="startMeditation(5)">5 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(10)">10 Min</button>
+                            <button class="timer-btn" onclick="startMeditation(20)">20 Min</button>
+                        </div>
+                        <div style="margin-top: 10px;">
+                            <button class="timer-btn" onclick="stopMeditation()" style="background: rgba(255,42,42,0.3);">Stop</button>
+                        </div>
+                        
+                        <div class="breathing-guide">
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">
+                                <strong>Box Breathing:</strong><br>
+                                Inhale 4s → Hold 4s → Exhale 4s → Hold 4s<br>
+                                Increases Mental Clarity & Chi Flow
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title combat">📊 Progress Log</h3>
+                    <div id="progressLog" style="max-height: 200px; overflow-y: auto; font-size: 0.85rem;">
+                        <div style="color: var(--text-muted); padding: 10px; text-align: center;">
+                            No activity recorded today.<br>
+                            Complete tasks to see your progress!
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel">
+                    <h3 class="panel-title void">⚡ Quick Actions</h3>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <button class="timer-btn" onclick="showStats()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            📈 View Detailed Stats
+                        </button>
+                        <button class="timer-btn" onclick="resetDaily()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            🌅 Simulate New Day
+                        </button>
+                        <button class="timer-btn" onclick="exportData()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            💾 Export Progress
+                        </button>
+                        <button class="timer-btn" onclick="document.getElementById('importFile').click()" style="text-align: left; display: flex; align-items: center; gap: 10px;">
+                            📥 Import Progress
+                        </button>
+                        <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importData(this)">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Level Up Modal -->
+    <div class="modal" id="levelUpModal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 10px;">⚡</div>
+            <h2 class="modal-title">Power Surge!</h2>
+            <p class="modal-text" id="levelUpText">Your power level has increased!</p>
+            <button class="modal-btn" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+    
+    <!-- Achievement Modal -->
+    <div class="modal" id="achievementModal">
+        <div class="modal-content">
+            <div style="font-size: 4rem; margin-bottom: 10px;">🏆</div>
+            <h2 class="modal-title">Awakening Unlocked!</h2>
+            <p class="modal-text" id="achievementText">You have unlocked a new ability!</p>
+            <button class="modal-btn" onclick="closeModal()">Embrace Power</button>
+        </div>
+    </div>
+
+    <script>
+        // Game State
+        const gameState = {
+            warrior: {
+                name: 'Initiate',
+                rank: 'F',
+                title: 'Novice',
+                level: 1,
+                xp: 0,
+                xpToNext: 1000,
+                powerLevel: 1000
+            },
+            stats: {
+                combat: { str: 10, agi: 10, end: 10, tech: 5 },
+                spirit: { chi: 10, men: 10, aura: 5, enl: 1 }
+            },
+            streaks: { combat: 0, spirit: 0, total: 0, lastActive: null },
+            tasks: { completed: [], lastReset: null },
+            awakenings: [],
+            history: []
+        };
+        
+        // Task Database
+        const taskDatabase = {
+            combat: [
+                { id: 'c1', name: 'Morning Conditioning', desc: '100 pushups, 100 squats, 100 situps, 10km run', rewards: { str: 2, end: 2, xp: 100 } },
+                { id: 'c2', name: 'Shadow Boxing', desc: '30 minutes of form practice and shadow fighting', rewards: { agi: 2, tech: 1, xp: 80 } },
+                { id: 'c3', name: 'Heavy Bag Training', desc: '5 rounds of power strikes on heavy bag', rewards: { str: 3, end: 1, xp: 120 } },
+                { id: 'c4', name: 'Sparring Session', desc: '3 rounds of live sparring with partner', rewards: { agi: 2, tech: 2, xp: 150 } },
+                { id: 'c5', name: 'Weapon Kata', desc: 'Practice traditional weapon forms (bo staff, sword)', rewards: { tech: 3, str: 1, xp: 100 } },
+                { id: 'c6', name: 'High Intensity Interval', desc: 'Tabata protocol: 20s work, 10s rest x 8 rounds', rewards: { end: 3, agi: 1, xp: 130 } }
+            ],
+            spirit: [
+                { id: 's1', name: 'Morning Meditation', desc: '20 minutes mindfulness meditation at sunrise', rewards: { men: 2, chi: 1, xp: 100 } },
+                { id: 's2', name: 'Breathwork Practice', desc: 'Pranayama or Wim Hof breathing method', rewards: { chi: 3, end: 1, xp: 120 } },
+                { id: 's3', name: 'Energy Circulation', desc: 'Qi Gong or Tai Chi forms for 30 minutes', rewards: { chi: 2, aura: 1, xp: 110 } },
+                { id: 's4', name: 'Cold Exposure', desc: 'Cold shower or ice bath for mental fortitude', rewards: { men: 3, aura: 1, xp: 140 } },
+                { id: 's5', name: 'Visualization Training', desc: 'Detailed visualization of energy centers (chakras)', rewards: { enl: 1, men: 2, xp: 130 } },
+                { id: 's6', name: 'Walking Meditation', desc: '30 minutes mindful walking in nature', rewards: { men: 2, chi: 2, xp: 100 } }
+            ]
+        };
+        
+        // Awakening Tree
+        const awakeningNodes = [
+            { id: 'a1', name: 'Iron Body', icon: '🛡️', req: { str: 20 }, effect: 'Damage reduction +10%' },
+            { id: 'a2', name: 'Swift Foot', icon: '💨', req: { agi: 20 }, effect: 'Movement speed +15%' },
+            { id: 'a3', name: 'Iron Will', icon: '🧠', req: { men: 20 }, effect: 'Mental resistance +20%' },
+            { id: 'a4', name: 'Chi Burst', icon: '⚡', req: { chi: 25 }, effect: 'Energy attack power +25%' },
+            { id: 'a5', name: 'Aura Sight', icon: '👁️', req: { aura: 15 }, effect: 'Detect hidden enemies' },
+            { id: 'a6', name: 'Enlightenment', icon: '☀️', req: { enl: 5 }, effect: 'All stats +10%' },
+            { id: 'a7', name: 'Dragon Fist', icon: '🐉', req: { str: 30, tech: 15 }, effect: 'Ultimate technique unlocked' },
+            { id: 'a8', name: 'Void Step', icon: '🌌', req: { agi: 30, chi: 20 }, effect: 'Short-range teleportation' },
+            { id: 'a9', name: 'Diamond Mind', icon: '💎', req: { men: 30, enl: 3 }, effect: 'Complete fear immunity' }
+        ];
+        
+        // Daily selected tasks
+        let dailyTasks = { combat: [], spirit: [] };
+        let meditationInterval = null;
+        let breathingInterval = null;
+        
+        // Initialize
+        function init() {
+            createParticles();
+            loadData();
+            selectDailyTasks();
+            renderTasks();
+            renderAwakeningTree();
+            updateUI();
+            checkDailyReset();
+        }
+        
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDelay = Math.random() * 10 + 's';
+                p.style.animationDuration = (10 + Math.random() * 10) + 's';
+                container.appendChild(p);
+            }
+        }
+        
+        function selectDailyTasks() {
+            // Randomly select 3 combat and 3 spirit tasks each day
+            dailyTasks.combat = shuffleArray([...taskDatabase.combat]).slice(0, 3);
+            dailyTasks.spirit = shuffleArray([...taskDatabase.spirit]).slice(0, 3);
+        }
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function renderTasks() {
+            renderTaskList('combatTasks', dailyTasks.combat, 'combat');
+            renderTaskList('spiritTasks', dailyTasks.spirit, 'spirit');
+            updateTaskCounter();
+        }
+        
+        function renderTaskList(elementId, tasks, type) {
+            const container = document.getElementById(elementId);
+            container.innerHTML = tasks.map(task => {
+                const completed = gameState.tasks.completed.includes(task.id);
+                return `
+                    <div class="task-item ${completed ? 'completed' : ''}" onclick="toggleTask('${task.id}', '${type}')">
+                        <div class="task-checkbox">${completed ? '✓' : ''}</div>
+                        <div class="task-content">
+                            <div class="task-name">${task.name}</div>
+                            <div class="task-desc">${task.desc}</div>
+                        </div>
+                        <div class="task-reward">
+                            ${type === 'combat' ? 
+                                `<span class="reward-combat">+${task.rewards.str || 0} STR</span>` :
+                                `<span class="reward-spirit">+${task.rewards.chi || task.rewards.men || 0} CHI</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function toggleTask(taskId, type) {
+            const index = gameState.tasks.completed.indexOf(taskId);
+            const task = [...dailyTasks.combat, ...dailyTasks.spirit].find(t => t.id === taskId);
+            
+            if (index > -1) {
+                // Uncheck - remove rewards
+                gameState.tasks.completed.splice(index, 1);
+                removeRewards(task);
+                logActivity(`Uncompleted: ${task.name}`, 'negative');
+            } else {
+                // Check - add rewards
+                gameState.tasks.completed.push(taskId);
+                applyRewards(task);
+                logActivity(`Completed: ${task.name}`, 'positive');
+                
+                // Check streaks
+                updateStreaks(type);
+                
+                // Check level up
+                checkLevelUp();
+                
+                // Check awakenings
+                checkAwakenings();
+            }
+            
+            saveData();
+            renderTasks();
+            updateUI();
+        }
+        
+        function applyRewards(task) {
+            // Apply stat rewards
+            if (task.rewards.str) gameState.stats.combat.str += task.rewards.str;
+            if (task.rewards.agi) gameState.stats.combat.agi += task.rewards.agi;
+            if (task.rewards.end) gameState.stats.combat.end += task.rewards.end;
+            if (task.rewards.tech) gameState.stats.combat.tech += task.rewards.tech;
+            if (task.rewards.chi) gameState.stats.spirit.chi += task.rewards.chi;
+            if (task.rewards.men) gameState.stats.spirit.men += task.rewards.men;
+            if (task.rewards.aura) gameState.stats.spirit.aura += task.rewards.aura;
+            if (task.rewards.enl) gameState.stats.spirit.enl += task.rewards.enl;
+            
+            // Apply XP
+            let xp = task.rewards.xp;
+            
+            // Check for daily completion bonus
+            const totalTasks = dailyTasks.combat.length + dailyTasks.spirit.length;
+            if (gameState.tasks.completed.length === totalTasks) {
+                xp *= 1.5; // 50% bonus
+                showModal('levelUp', '🌟 Daily Completion Bonus! All tasks completed! +50% XP!');
+            }
+            
+            gameState.warrior.xp += xp;
+        }
+        
+        function removeRewards(task) {
+            if (task.rewards.str) gameState.stats.combat.str -= task.rewards.str;
+            if (task.rewards.agi) gameState.stats.combat.agi -= task.rewards.agi;
+            if (task.rewards.end) gameState.stats.combat.end -= task.rewards.end;
+            if (task.rewards.tech) gameState.stats.combat.tech -= task.rewards.tech;
+            if (task.rewards.chi) gameState.stats.spirit.chi -= task.rewards.chi;
+            if (task.rewards.men) gameState.stats.spirit.men -= task.rewards.men;
+            if (task.rewards.aura) gameState.stats.spirit.aura -= task.rewards.aura;
+            if (task.rewards.enl) gameState.stats.spirit.enl -= task.rewards.enl;
+            gameState.warrior.xp -= task.rewards.xp;
+        }
+        
+        function updateStreaks(type) {
+            const today = new Date().toDateString();
+            
+            if (gameState.streaks.lastActive !== today) {
+                gameState.streaks.total++;
+                gameState.streaks.lastActive = today;
+            }
+            
+            if (type === 'combat') gameState.streaks.combat++;
+            if (type === 'spirit') gameState.streaks.spirit++;
+        }
+        
+        function checkLevelUp() {
+            while (gameState.warrior.xp >= gameState.warrior.xpToNext) {
+                gameState.warrior.xp -= gameState.warrior.xpToNext;
+                gameState.warrior.level++;
+                gameState.warrior.xpToNext = Math.floor(gameState.warrior.xpToNext * 1.2);
+                
+                // Increase all stats on level up
+                gameState.stats.combat.str += 2;
+                gameState.stats.combat.agi += 2;
+                gameState.stats.combat.end += 2;
+                gameState.stats.spirit.chi += 2;
+                gameState.stats.spirit.men += 2;
+                
+                // Update rank
+                updateRank();
+                
+                showModal('levelUp', `Level Up! You are now Level ${gameState.warrior.level} - ${gameState.warrior.rank} Rank!`);
+            }
+        }
+        
+        function updateRank() {
+            const ranks = ['F', 'E', 'D', 'C', 'B', 'A', 'S', 'SS', 'SSS'];
+            const titles = ['Novice', 'Rookie', 'Fighter', 'Warrior', 'Elite', 'Master', 'Grandmaster', 'Legend', 'Mythic'];
+            
+            const rankIndex = Math.min(Math.floor(gameState.warrior.level / 5), ranks.length - 1);
+            gameState.warrior.rank = ranks[rankIndex];
+            gameState.warrior.title = titles[rankIndex];
+        }
+        
+        function calculatePowerLevel() {
+            const c = gameState.stats.combat;
+            const s = gameState.stats.spirit;
+            const base = (c.str + c.agi + c.end + c.tech + s.chi + s.men + s.aura + s.enl) * 10;
+            const multiplier = 1 + (gameState.awakenings.length * 0.1);
+            return Math.floor(base * multiplier);
+        }
+        
+        function getPowerClassification(power) {
+            if (power < 2000) return 'Mortal Realm';
+            if (power < 5000) return 'Enhanced Human';
+            if (power < 10000) return 'Superhuman';
+            if (power < 25000) return 'Spirit Warrior';
+            if (power < 50000) return 'Ascendant';
+            if (power < 100000) return 'Demigod';
+            return 'Transcendent';
+        }
+        
+        function renderAwakeningTree() {
+            const container = document.getElementById('awakeningTree');
+            container.innerHTML = awakeningNodes.map(node => {
+                const unlocked = checkRequirements(node.req);
+                const active = gameState.awakenings.includes(node.id);
+                
+                return `
+                    <div class="awakening-node ${unlocked ? 'unlocked' : ''} ${active ? 'active' : ''}" 
+                         onclick="activateAwakening('${node.id}')" 
+                         title="${node.name}: ${node.effect}">
+                        <div class="node-icon">${node.icon}</div>
+                        <div class="node-name">${node.name}</div>
+                        ${active ? '<div class="node-level">ACTIVE</div>' : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        function checkRequirements(reqs) {
+            for (let stat in reqs) {
+                let value;
+                if (['str', 'agi', 'end', 'tech'].includes(stat)) {
+                    value = gameState.stats.combat[stat];
+                } else {
+                    value = gameState.stats.spirit[stat];
+                }
+                if (value < reqs[stat]) return false;
+            }
+            return true;
+        }
+        
+        function activateAwakening(nodeId) {
+            const node = awakeningNodes.find(n => n.id === nodeId);
+            if (!checkRequirements(node.req)) {
+                showModal('levelUp', `Requirements not met! Need: ${formatRequirements(node.req)}`);
+                return;
+            }
+            
+            if (gameState.awakenings.includes(nodeId)) {
+                showModal('levelUp', `${node.name} is already active!`);
+                return;
+            }
+            
+            gameState.awakenings.push(nodeId);
+            saveData();
+            renderAwakeningTree();
+            updateUI();
+            showModal('achievement', `Awakening Unlocked: ${node.name}! ${node.effect}`);
+        }
+        
+        function formatRequirements(reqs) {
+            return Object.entries(reqs).map(([k, v]) => `${k.toUpperCase()}: ${v}`).join(', ');
+        }
+        
+        function checkAwakenings() {
+            // Auto-check if any new awakenings are available
+            renderAwakeningTree();
+        }
+        
+        // Meditation System
+        function startMeditation(minutes) {
+            stopMeditation();
+            
+            let seconds = minutes * 60;
+            const display = document.getElementById('meditationTimer');
+            const circle = document.getElementById('breathCircle');
+            const text = document.getElementById('breathText');
+            
+            // Breathing pattern
+            let breathPhase = 0; // 0: inhale, 1: hold, 2: exhale, 3: hold
+            
+            breathingInterval = setInterval(() => {
+                breathPhase = (breathPhase + 1) % 4;
+                switch(breathPhase) {
+                    case 0:
+                        circle.className = 'breath-circle inhale';
+                        text.textContent = 'Inhale...';
+                        break;
+                    case 1:
+                        text.textContent = 'Hold...';
+                        break;
+                    case 2:
+                        circle.className = 'breath-circle exhale';
+                        text.textContent = 'Exhale...';
+                        break;
+                    case 3:
+                        text.textContent = 'Hold...';
+                        break;
+                }
+            }, 4000); // 4 seconds per phase
+            
+            meditationInterval = setInterval(() => {
+                seconds--;
+                const mins = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                display.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+                
+                if (seconds <= 0) {
+                    completeMeditation(minutes);
+                }
+            }, 1000);
+        }
+        
+        function stopMeditation() {
+            if (meditationInterval) clearInterval(meditationInterval);
+            if (breathingInterval) clearInterval(breathingInterval);
+            document.getElementById('meditationTimer').textContent = '05:00';
+            document.getElementById('breathCircle').className = 'breath-circle';
+            document.getElementById('breathText').textContent = 'Ready';
+        }
+        
+        function completeMeditation(minutes) {
+            stopMeditation();
+            
+            // Rewards based on meditation length
+            const rewards = {
+                chi: Math.floor(minutes / 5) * 2,
+                men: Math.floor(minutes / 5) * 2,
+                xp: minutes * 10
+            };
+            
+            gameState.stats.spirit.chi += rewards.chi;
+            gameState.stats.spirit.men += rewards.men;
+            gameState.warrior.xp += rewards.xp;
+            
+            logActivity(`Completed ${minutes}min meditation: +${rewards.chi} CHI, +${rewards.men} MEN`, 'positive');
+            checkLevelUp();
+            updateUI();
+            
+            showModal('levelUp', `Meditation Complete! +${rewards.chi} Chi, +${rewards.men} Mental Clarity`);
+        }
+        
+        // UI Updates
+        function updateUI() {
+            // Warrior info
+            document.getElementById('warriorName').textContent = gameState.warrior.name;
+            document.getElementById('warriorRank').textContent = `Rank ${gameState.warrior.rank} - ${gameState.warrior.title}`;
+            
+            // Power level
+            const power = calculatePowerLevel();
+            document.getElementById('totalPower').textContent = power.toLocaleString();
+            document.getElementById('powerClassification').textContent = getPowerClassification(power);
+            
+            // Streaks
+            document.getElementById('combatStreak').textContent = gameState.streaks.combat;
+            document.getElementById('spiritStreak').textContent = gameState.streaks.spirit;
+            document.getElementById('totalStreak').textContent = gameState.streaks.total;
+            
+            // Combat stats
+            document.getElementById('strValue').textContent = gameState.stats.combat.str;
+            document.getElementById('agiValue').textContent = gameState.stats.combat.agi;
+            document.getElementById('endValue').textContent = gameState.stats.combat.end;
+            document.getElementById('techValue').textContent = gameState.stats.combat.tech;
+            
+            document.getElementById('strBar').style.width = Math.min(gameState.stats.combat.str, 100) + '%';
+            document.getElementById('agiBar').style.width = Math.min(gameState.stats.combat.agi, 100) + '%';
+            document.getElementById('endBar').style.width = Math.min(gameState.stats.combat.end, 100) + '%';
+            document.getElementById('techBar').style.width = Math.min(gameState.stats.combat.tech, 100) + '%';
+            
+            // Spirit stats
+            document.getElementById('chiValue').textContent = gameState.stats.spirit.chi;
+            document.getElementById('menValue').textContent = gameState.stats.spirit.men;
+            document.getElementById('auraValue').textContent = gameState.stats.spirit.aura;
+            document.getElementById('enlValue').textContent = gameState.stats.spirit.enl;
+            
+            document.getElementById('chiBar').style.width = Math.min(gameState.stats.spirit.chi, 100) + '%';
+            document.getElementById('menBar').style.width = Math.min(gameState.stats.spirit.men, 100) + '%';
+            document.getElementById('auraBar').style.width = Math.min(gameState.stats.spirit.aura, 100) + '%';
+            document.getElementById('enlBar').style.width = Math.min(gameState.stats.spirit.enl * 10, 100) + '%';
+            
+            // Avatar based on power
+            const avatar = document.getElementById('warriorAvatar');
+            if (power > 50000) avatar.textContent = '👑';
+            else if (power > 25000) avatar.textContent = '⚡';
+            else if (power > 10000) avatar.textContent = '🔥';
+            else if (power > 5000) avatar.textContent = '💪';
+            else avatar.textContent = '⚔️';
+        }
+        
+        function updateTaskCounter() {
+            const total = dailyTasks.combat.length + dailyTasks.spirit.length;
+            const completed = gameState.tasks.completed.length;
+            document.getElementById('completedTasks').textContent = completed;
+            document.getElementById('totalTasks').textContent = total;
+            
+            if (completed === total && total > 0) {
+                document.getElementById('dailyBonus').textContent = '✨ BONUS ACTIVE: +50% XP!';
+                document.getElementById('dailyBonus').style.color = '#ffd700';
+            }
+        }
+        
+        function logActivity(message, type) {
+            const log = document.getElementById('progressLog');
+            const entry = document.createElement('div');
+            entry.style.cssText = `padding: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); color: ${type === 'positive' ? '#00ff88' : '#ff4444'};`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            log.insertBefore(entry, log.firstChild);
+            
+            // Keep only last 20 entries
+            while (log.children.length > 20) {
+                log.removeChild(log.lastChild);
+            }
+        }
+        
+        // Modal System
+        function showModal(type, text) {
+            if (type === 'levelUp') {
+                document.getElementById('levelUpText').textContent = text;
+                document.getElementById('levelUpModal').classList.add('active');
+            } else {
+                document.getElementById('achievementText').textContent = text;
+                document.getElementById('achievementModal').classList.add('active');
+            }
+        }
+        
+        function closeModal() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        }
+        
+        // Data Management
+        function saveData() {
+            localStorage.setItem('warriorPathData', JSON.stringify(gameState));
+        }
+        
+        function loadData() {
+            const saved = localStorage.getItem('warriorPathData');
+            if (saved) {
+                const data = JSON.parse(saved);
+                Object.assign(gameState, data);
+            }
+        }
+        
+        function checkDailyReset() {
+            const today = new Date().toDateString();
+            if (gameState.tasks.lastReset !== today) {
+                gameState.tasks.completed = [];
+                gameState.tasks.lastReset = today;
+                selectDailyTasks();
+                renderTasks();
+                saveData();
+            }
+        }
+        
+        function resetDaily() {
+            if (confirm('Simulate a new day? This will reset daily tasks.')) {
+                gameState.tasks.completed = [];
+                gameState.tasks.lastReset = null;
+                selectDailyTasks();
+                renderTasks();
+                updateUI();
+                saveData();
+            }
+        }
+        
+        function exportData() {
+            const dataStr = JSON.stringify(gameState, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `warrior-path-${Date.now()}.json`;
+            a.click();
+        }
+        
+        function importData(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    Object.assign(gameState, data);
+                    saveData();
+                    updateUI();
+                    renderAwakeningTree();
+                    alert('Progress imported successfully!');
+                } catch (err) {
+                    alert('Invalid file format');
+                }
+            };
+            reader.readAsText(file);
+        }
+        
+        function showStats() {
+            const stats = `
+Warrior: ${gameState.warrior.name}
+Level: ${gameState.warrior.level} (${gameState.warrior.xp}/${gameState.warrior.xpToNext} XP)
+Rank: ${gameState.warrior.rank} - ${gameState.warrior.title}
+Power Level: ${calculatePowerLevel().toLocaleString()}
+
+Combat Stats:
+- Strength: ${gameState.stats.combat.str}
+- Agility: ${gameState.stats.combat.agi}
+- Endurance: ${gameState.stats.combat.end}
+- Technique: ${gameState.stats.combat.tech}
+
+Spirit Stats:
+- Chi Flow: ${gameState.stats.spirit.chi}
+- Mental Clarity: ${gameState.stats.spirit.men}
+- Aura Pressure: ${gameState.stats.spirit.aura}
+- Enlightenment: ${gameState.stats.spirit.enl}
+
+Active Awakenings: ${gameState.awakenings.length}
+Total Streak: ${gameState.streaks.total} days
+            `;
+            alert(stats);
+        }
+        
+        // Initialize on load
+        window.addEventListener('load', init);
+        
+        // Check for daily reset every minute
+        setInterval(checkDailyReset, 60000);
+    </script>
+</body>
+</html>
